@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Pratique inglês falado para reuniões, entrevistas, apresentações e networking. Gratuito, sem login, dados só no seu navegador.">
+<title>Coach de Fala Profissional</title>
+<script>try{var t=JSON.parse(localStorage.getItem("cfp-v1")||"{}").theme;if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#EEF2F3; --surface:#FFFFFF; --surface-2:#F5F8F9; --ink:#14232A; --muted:#536770; --line:#D2DCE0;
+  --accent:#0B6B5D; --accent-ink:#FFFFFF; --accent-soft:#DAEDE8;
+  --ok:#1D7443; --ok-soft:#DFF1E6; --warn:#8A5E00; --warn-soft:#FBF0D3; --bad:#B0261E; --bad-soft:#FBE3E1;
+  --rec:#C62828; --focus:#1B5FD6; --bar:#0B6B5D; --grid:#D2DCE0;
+  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D1517; --surface:#152024; --surface-2:#1A272C; --ink:#E3ECEE; --muted:#9AADB4; --line:#283A40;
+  --accent:#56C7B1; --accent-ink:#04211B; --accent-soft:#16352E;
+  --ok:#6BD497; --ok-soft:#173424; --warn:#E8BE55; --warn-soft:#382D10; --bad:#FF8F85; --bad-soft:#3D1D1A;
+  --rec:#FF6B6B; --focus:#7FB0FF; --bar:#56C7B1; --grid:#283A40;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--font);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:780px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0;font-weight:700}
+h1{font-size:1.75rem;letter-spacing:-.01em} h2{font-size:1.3rem} h3{font-size:1.05rem}
+p{margin:0}
+a{color:var(--accent)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+.label{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding-block:8px}
+.brand{font-weight:800;font-size:1.02rem;background:none;border:0;padding:4px 0;cursor:pointer;color:var(--ink)}
+.brand b{color:var(--accent)}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;max-width:100%;scrollbar-width:none}
+nav button{display:flex;align-items:center;gap:6px;background:none;border:0;padding:7px 10px;border-radius:9px;cursor:pointer;color:var(--muted);white-space:nowrap;font-size:.92rem}
+nav button[aria-current="page"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+@media (max-width:640px){
+  .top{position:static}
+  nav{margin-left:0;width:100%}
+  nav button span{display:none}
+  nav button{padding:9px 12px}
+  nav button[aria-current="page"] span{display:inline}
+}
+main{padding-top:22px}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:10px 16px;cursor:pointer;font-weight:600;min-height:44px;text-align:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:none;border-color:transparent;color:var(--accent);padding-inline:8px}
+.btn.ghost:hover{border-color:var(--line)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.sm{min-height:36px;padding:5px 11px;font-size:.9rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:.9rem;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fav[aria-pressed="true"]{color:var(--warn)}
+.fav[aria-pressed="true"] .ic{fill:currentColor}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>label,.field>.flabel{font-weight:600}
+input[type=text],input[type=number],textarea,select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);width:100%}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+textarea[readonly]{background:var(--surface-2)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+
+/* home */
+.hero{display:flex;flex-direction:column;gap:6px}
+.hero p{color:var(--muted);font-size:1.05rem}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.actions .btn{min-height:64px;justify-content:flex-start;padding-inline:16px}
+@media (max-width:420px){.actions{grid-template-columns:1fr}}
+.goalbar{height:12px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.goalbar span{display:block;height:100%;background:var(--accent);border-radius:7px;transition:width .4s}
+@media (prefers-reduced-motion:reduce){.goalbar span{transition:none}}
+
+/* lists */
+.list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.li{padding:12px 2px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.li .acts{display:flex;flex-wrap:wrap;gap:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.card:hover{border-color:var(--accent)}
+.card.rec{border:2px solid var(--accent);padding:15px}
+
+/* practice */
+.prompt{font-size:1.3rem;font-weight:650;line-height:1.4}
+.pt{color:var(--muted);font-style:italic;border-left:3px solid var(--line);padding-left:10px}
+.mic{display:flex;flex-direction:column;align-items:center;gap:10px;padding-block:6px}
+.recbtn{width:104px;height:104px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-weight:800;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.recbtn .ic{width:28px;height:28px}
+.recbtn.on{background:var(--rec);color:#fff;animation:pulse 1.4s infinite}
+.recbtn[disabled]{opacity:.5;cursor:not-allowed}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--rec) 55%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+@media (prefers-reduced-motion:reduce){.recbtn.on{animation:none;outline:4px solid var(--rec);outline-offset:3px}}
+.live{font-family:var(--mono);font-size:.9rem;color:var(--rec);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rec)}
+.timer{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.vocab{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.85rem;border-radius:7px;padding:2px 8px;background:var(--surface-2);border:1px solid var(--line)}
+.tag.used{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stats div{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.stats b{font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.check li{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:8px;background:var(--surface-2)}
+.check li.yes{background:var(--ok-soft);color:var(--ok)}
+.tips{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px}
+.coach{border:2px solid var(--accent);background:var(--surface);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.coach .en{font-size:1.08rem}
+.warnbox{background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.errbox{background:var(--bad-soft);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.okbox{background:var(--ok-soft);border-radius:10px;padding:12px 14px;font-size:.95rem}
+details summary{cursor:pointer;color:var(--accent);font-weight:600}
+
+/* pronunciation */
+.target{font-size:1.35rem;line-height:1.45;font-weight:650}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.w{border-radius:7px;padding:3px 9px;font-weight:600;display:inline-flex;flex-direction:column;line-height:1.25}
+.w small{font-weight:400;font-size:.72rem}
+.w.ok{background:var(--ok-soft);color:var(--ok)}
+.w.close{background:var(--warn-soft);color:var(--warn)}
+.w.miss{background:var(--bad-soft);color:var(--bad);text-decoration:underline wavy;text-underline-offset:4px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.legend .l-ok::before{background:var(--ok)} .legend .l-close::before{background:var(--warn)} .legend .l-miss::before{background:var(--bad)}
+
+/* chart */
+.chart{width:100%;height:auto;display:block}
+.chart .bar{fill:var(--bar)}
+.chart .gl{stroke:var(--grid);stroke-width:1}
+.chart .goal{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:4 4}
+.chart text{fill:var(--muted);font:10px var(--font)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:20;max-width:calc(100% - 32px)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="brand" id="brand" type="button">Coach de Fala <b>Profissional</b></button>
+    <nav id="nav" aria-label="Seções"></nav>
+  </div>
+</header>
+<div class="wrap"><main id="main" tabindex="-1"></main></div>
+<div id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+/* =================== helpers =================== */
+const $ = s => document.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v; else if (k === "text") el.textContent = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "value") el.value = v; else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat(Infinity)) if (k != null && k !== false) el.append(k.nodeType ? k : String(k));
+  return el;
+}
+const ICONS = {
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  play: '<path d="M7 4l13 8-13 8z"/>',
+  pause: '<path d="M7 4h3v16H7zM14 4h3v16h-3z"/>',
+  stop: '<rect x="5" y="5" width="14" height="14" rx="1"/>',
+  star: '<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3l-5.5 3 1-6.2L3 9.7l6.2-.9z"/>',
+  speaker: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  next: '<path d="M9 5l7 7-7 7"/>',
+  prev: '<path d="M15 5l-7 7 7 7"/>',
+  repeat: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>'
+};
+function icon(n) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.setAttribute("class", "ic");
+  s.innerHTML = ICONS[n]; return s;
+}
+function toast(t) { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2800); }
+const fmtClock = sec => { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); };
+const dayKey = d => { d = new Date(d); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const fmtDate = t => new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }) + " " + new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+/* =================== storage (localStorage only) =================== */
+const KEY = "cfp-v1";
+function defaults() {
+  return { name: "", level: "intermediario", goal: "reunioes", dailyMin: 10, lang: "en-US", voiceURI: null, rate: 0.95, pitch: 1, volume: 1, theme: "dark",
+    sessions: [], favorites: [], custom: [], hard: {} };
+}
+let S = defaults(), storageOk = true;
+try { const raw = localStorage.getItem(KEY); if (raw) S = { ...defaults(), ...JSON.parse(raw) }; } catch (e) { storageOk = false; }
+function save() {
+  if (S.sessions.length > 500) S.sessions = S.sessions.slice(-500);
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch (e) { storageOk = false; toast("Não foi possível salvar neste navegador."); }
+}
+
+/* =================== content =================== */
+const LEVELS = { iniciante: "Iniciante", intermediario: "Intermediário", avancado: "Avançado" };
+const GOALS = { reunioes: "Reuniões", entrevistas: "Entrevistas", apresentacoes: "Apresentações", conversacao: "Conversação geral" };
+const GOAL_MODE = { reunioes: "meeting", entrevistas: "interview", apresentacoes: "presentation", conversacao: "networking" };
+const P = (en, pt, sec, story) => ({ en, pt, sec: sec || 60, story: !!story });
+const MODES = [
+  { id: "meeting", name: "Reunião de trabalho", desc: "Diagnóstico, indicadores, custos, facilitação e próximos passos.",
+    vocab: ["root cause", "bottleneck", "baseline", "KPI", "stakeholder", "action items", "next steps", "align", "follow up", "workload", "trade-off", "quick win", "pilot", "deadline", "feedback"],
+    prompts: [
+      P("Introduce yourself in one minute for a professional meeting.", "Apresente-se em um minuto numa reunião profissional.", 60),
+      P("Your client says operating costs are rising, but nobody agrees on the cause. How would you begin the conversation?", "O cliente diz que os custos operacionais estão subindo, mas ninguém concorda com a causa. Como você começaria a conversa?", 60),
+      P("Explain how you would diagnose a process that keeps causing delays.", "Explique como você diagnosticaria um processo que vive causando atrasos.", 90),
+      P("Propose three KPIs to track facility performance and explain how to measure them.", "Proponha três indicadores para acompanhar a performance de facilities e explique como medi-los.", 90),
+      P("Present a cost-reduction opportunity to a skeptical CFO.", "Apresente uma oportunidade de redução de custos para um diretor financeiro cético.", 90),
+      P("Two managers disagree about renewing a contract. Summarize both positions and propose a next step.", "Dois gestores discordam sobre renovar um contrato. Resuma as duas posições e proponha um próximo passo.", 90),
+      P("Give a status update on a project that is behind schedule.", "Dê uma atualização de status de um projeto que está atrasado.", 60),
+      P("After ninety days, results are below target. Explain what happened and your adjustment plan.", "Depois de noventa dias, os resultados estão abaixo da meta. Explique o que aconteceu e o seu plano de ajuste.", 90, true),
+      P("Ask open questions to understand a client's real problem.", "Faça perguntas abertas para entender o problema real de um cliente.", 60),
+      P("Summarize the decisions and action items at the end of a meeting.", "Resuma as decisões e as tarefas no fim de uma reunião.", 60),
+      P("Politely disagree with a colleague's proposal and offer an alternative.", "Discorde com educação da proposta de um colega e ofereça uma alternativa.", 60),
+      P("Explain how you would involve the team so they own the solution.", "Explique como você envolveria a equipe para que ela se aproprie da solução.", 90),
+      P("Describe a quick win you could deliver in the first thirty days.", "Descreva um ganho rápido que você poderia entregar nos primeiros trinta dias.", 60)
+    ] },
+  { id: "interview", name: "Entrevista de emprego", desc: "Perguntas clássicas e respostas com situação, ação, resultado e aprendizado.",
+    vocab: ["led", "achieved", "improved", "reduced", "responsible for", "collaborated", "results", "challenge", "learned", "initiative", "team", "outcome", "impact", "strength"],
+    prompts: [
+      P("Tell me about yourself.", "Fale sobre você.", 90),
+      P("Why should we hire you?", "Por que deveríamos contratar você?", 60),
+      P("Describe a challenge you solved at work.", "Descreva um desafio que você resolveu no trabalho.", 120, true),
+      P("Tell me about a time you disagreed with your manager.", "Conte uma situação em que você discordou do seu gestor.", 90, true),
+      P("What is your greatest professional strength?", "Qual é a sua maior força profissional?", 60),
+      P("What is a weakness you are working on?", "Qual é um ponto fraco em que você está trabalhando?", 60),
+      P("Describe a time you reduced costs or improved a process.", "Descreva uma vez em que você reduziu custos ou melhorou um processo.", 120, true),
+      P("How do you handle pressure and tight deadlines?", "Como você lida com pressão e prazos apertados?", 60),
+      P("Tell me about a time you led a team through change.", "Conte uma vez em que você conduziu uma equipe durante uma mudança.", 120, true),
+      P("Where do you see yourself in five years?", "Onde você se vê daqui a cinco anos?", 60),
+      P("Why are you interested in this role?", "Por que você tem interesse nesta posição?", 60),
+      P("Do you have any questions for us?", "Você tem alguma pergunta para nós?", 60)
+    ] },
+  { id: "presentation", name: "Apresentação profissional", desc: "Abertura, dados, recomendação, objeções e fechamento.",
+    vocab: ["to begin with", "moving on", "as you can see", "the key point", "recommendation", "payback", "risk", "benefit", "next step", "the data shows", "in summary", "in conclusion"],
+    prompts: [
+      P("Open a presentation with a strong hook about wasted time in operations.", "Abra uma apresentação com um gancho forte sobre tempo desperdiçado nas operações.", 60),
+      P("Present an idea to a skeptical stakeholder.", "Apresente uma ideia para uma parte interessada cética.", 90),
+      P("Explain a chart: costs went down eight percent, but the target was twelve percent.", "Explique um gráfico: os custos caíram oito por cento, mas a meta era doze por cento.", 60),
+      P("Present the three phases of an improvement project.", "Apresente as três fases de um projeto de melhoria.", 90),
+      P("Explain the problem, the solution and the expected result in one minute.", "Explique o problema, a solução e o resultado esperado em um minuto.", 60),
+      P("Present a recommendation and its main risk.", "Apresente uma recomendação e o principal risco dela.", 60),
+      P("Answer the question: why should we trust these numbers?", "Responda à pergunta: por que deveríamos confiar nesses números?", 60),
+      P("Close a presentation with a clear call to action.", "Feche uma apresentação com uma chamada para a ação clara.", 45),
+      P("Explain root cause analysis to a non-technical audience.", "Explique análise de causa raiz para um público não técnico.", 90),
+      P("Present the lessons learned from a project.", "Apresente as lições aprendidas de um projeto.", 90, true),
+      P("Make a smooth transition from the problem to the solution.", "Faça uma transição suave do problema para a solução.", 45),
+      P("Present the business case: investment, payback and benefits.", "Apresente o caso de negócio: investimento, retorno e benefícios.", 90)
+    ] },
+  { id: "networking", name: "Networking e conversa livre", desc: "Apresentação rápida, perguntas, conversa leve e contato.",
+    vocab: ["background", "currently", "focus on", "keep in touch", "connect", "interesting", "industry", "experience", "collaborate", "by the way"],
+    prompts: [
+      P("Introduce yourself at an industry conference coffee break.", "Apresente-se no intervalo do café de uma conferência do setor.", 45),
+      P("Explain what you do in thirty seconds.", "Explique o que você faz em trinta segundos.", 30),
+      P("Ask thoughtful questions in a networking conversation.", "Faça perguntas interessantes numa conversa de networking.", 60),
+      P("Talk about a recent trend in your industry.", "Fale sobre uma tendência recente do seu setor.", 90),
+      P("Share a professional story that shows your values.", "Conte uma história profissional que mostre os seus valores.", 90, true),
+      P("Someone says: tell me more about your company. Answer.", "Alguém diz: me conte mais sobre a sua empresa. Responda.", 60),
+      P("Make small talk about travel and the event.", "Puxe uma conversa leve sobre a viagem e o evento.", 45),
+      P("Suggest staying in touch and connecting on LinkedIn.", "Sugira manter contato e se conectar no LinkedIn.", 30),
+      P("Talk about a book or idea that influenced your work.", "Fale sobre um livro ou ideia que influenciou o seu trabalho.", 90),
+      P("Describe your ideal client and how you help them.", "Descreva o seu cliente ideal e como você o ajuda.", 60),
+      P("Follow up on a conversation you had at a previous event.", "Retome uma conversa que você teve num evento anterior.", 60),
+      P("Talk freely: what are you working on this month?", "Fale livremente: no que você está trabalhando este mês?", 90)
+    ] }
+];
+const CATS = [
+  ["intro", "Apresentação pessoal", [
+    ["I'm a results mentor, and I help companies improve performance.", "Sou mentor de resultados e ajudo empresas a melhorar a performance."],
+    ["I've been working in this field for many years.", "Trabalho nesta área há muitos anos."],
+    ["My background is in process improvement and cost reduction.", "Minha formação é em melhoria de processos e redução de custos."],
+    ["I specialize in diagnosing processes and finding root causes.", "Sou especialista em diagnosticar processos e encontrar causas raiz."],
+    ["Currently, I'm focused on helping teams become more autonomous.", "Atualmente, estou focado em ajudar equipes a ganhar autonomia."],
+    ["In a nutshell, I turn problems into measurable results.", "Em resumo, transformo problemas em resultados mensuráveis."],
+    ["It's a pleasure to meet you all.", "É um prazer conhecer todos vocês."]]],
+  ["meetings", "Reuniões", [
+    ["Let's get started, shall we?", "Vamos começar?"],
+    ["The goal of today's meeting is to agree on next steps.", "O objetivo da reunião de hoje é combinar os próximos passos."],
+    ["Could we go back to the first point for a moment?", "Podemos voltar ao primeiro ponto por um momento?"],
+    ["Let's take a step back and look at the data.", "Vamos dar um passo atrás e olhar os dados."],
+    ["I'd like to hear from everyone before we decide.", "Gostaria de ouvir todos antes de decidirmos."],
+    ["Let's wrap up with the action items.", "Vamos encerrar com as tarefas definidas."],
+    ["Who will own this task, and by when?", "Quem fica responsável por esta tarefa, e até quando?"]]],
+  ["presentations", "Apresentações", [
+    ["Today I'm going to walk you through three main points.", "Hoje vou apresentar três pontos principais."],
+    ["Let me start with the problem we're trying to solve.", "Vou começar pelo problema que estamos tentando resolver."],
+    ["As you can see on this chart, costs have gone down.", "Como vocês podem ver neste gráfico, os custos caíram."],
+    ["Moving on to the next point.", "Passando para o próximo ponto."],
+    ["The key takeaway here is simple.", "A principal mensagem aqui é simples."],
+    ["To sum up, we recommend starting with a pilot.", "Resumindo, recomendamos começar com um piloto."],
+    ["I'll be happy to take any questions.", "Fico à disposição para perguntas."]]],
+  ["interviews", "Entrevistas", [
+    ["In my previous role, I was responsible for operations.", "No meu cargo anterior, eu era responsável pelas operações."],
+    ["One of my main achievements was reducing costs by fifteen percent.", "Uma das minhas principais conquistas foi reduzir os custos em quinze por cento."],
+    ["I'm a good fit for this role because I deliver results.", "Sou adequado para esta posição porque entrego resultados."],
+    ["I work well under pressure and with tight deadlines.", "Trabalho bem sob pressão e com prazos apertados."],
+    ["A weakness I'm working on is delegating more.", "Um ponto fraco em que estou trabalhando é delegar mais."],
+    ["I led a team of twelve people through a major change.", "Conduzi uma equipe de doze pessoas durante uma grande mudança."],
+    ["What does success look like in this position?", "Como é o sucesso nesta posição?"]]],
+  ["networking", "Networking", [
+    ["What brings you to this event?", "O que traz você a este evento?"],
+    ["How did you get started in this field?", "Como você começou nesta área?"],
+    ["That's a great point. I hadn't thought of it that way.", "Ótimo ponto. Eu não tinha pensado dessa forma."],
+    ["What are you working on these days?", "No que você está trabalhando atualmente?"],
+    ["Let's keep in touch. Are you on LinkedIn?", "Vamos manter contato. Você está no LinkedIn?"],
+    ["It was great talking to you.", "Foi ótimo conversar com você."],
+    ["I'd love to hear more about your project.", "Adoraria saber mais sobre o seu projeto."]]],
+  ["agree", "Concordar e discordar educadamente", [
+    ["I completely agree with you.", "Concordo totalmente com você."],
+    ["That's a fair point.", "É um ponto justo."],
+    ["I see what you mean, but I have a different view.", "Entendo o que você quer dizer, mas tenho uma visão diferente."],
+    ["I'm not sure I agree with that.", "Não tenho certeza se concordo com isso."],
+    ["I agree up to a point.", "Concordo em parte."],
+    ["Have we considered another option?", "Já consideramos outra opção?"],
+    ["With all due respect, the data suggests otherwise.", "Com todo o respeito, os dados sugerem o contrário."]]],
+  ["clarify", "Pedir esclarecimento", [
+    ["Could you clarify what you mean by that?", "Você poderia esclarecer o que quer dizer com isso?"],
+    ["Sorry, could you say that again more slowly?", "Desculpe, você poderia repetir mais devagar?"],
+    ["Just to make sure I understood, could you summarize the main issue?", "Só para confirmar que entendi, você poderia resumir o problema principal?"],
+    ["Could you give me an example?", "Você poderia me dar um exemplo?"],
+    ["What exactly do you mean by efficiency?", "O que exatamente você quer dizer com eficiência?"],
+    ["Can you walk me through the process?", "Você pode me explicar o processo passo a passo?"],
+    ["Let me check if I got this right.", "Deixe-me confirmar se entendi bem."]]],
+  ["results", "Falar sobre resultados", [
+    ["We reduced operating costs by twelve percent.", "Reduzimos os custos operacionais em doze por cento."],
+    ["The project paid for itself in eight months.", "O projeto se pagou em oito meses."],
+    ["Customer satisfaction improved significantly.", "A satisfação dos clientes melhorou significativamente."],
+    ["We exceeded our target by two points.", "Superamos a nossa meta em dois pontos."],
+    ["We didn't reach the target, but we learned a lot.", "Não atingimos a meta, mas aprendemos muito."],
+    ["The numbers show a clear improvement.", "Os números mostram uma melhora clara."],
+    ["Response time went down from five days to two.", "O tempo de resposta caiu de cinco dias para dois."]]],
+  ["objections", "Lidar com objeções", [
+    ["I understand your concern.", "Entendo a sua preocupação."],
+    ["That's a valid question. Let me explain.", "É uma pergunta válida. Deixe-me explicar."],
+    ["What would you need to feel comfortable with this?", "O que você precisaria para se sentir confortável com isso?"],
+    ["Let's start small with a pilot to reduce the risk.", "Vamos começar pequeno, com um piloto, para reduzir o risco."],
+    ["If cost is the main concern, we can phase the investment.", "Se o custo é a principal preocupação, podemos dividir o investimento em fases."],
+    ["I hear you. Let's look at the numbers together.", "Entendo. Vamos olhar os números juntos."],
+    ["What has been tried before, and what happened?", "O que já foi tentado antes, e o que aconteceu?"]]]
+];
+const PHRASES = CATS.flatMap(([cat, , list]) => list.map(([en, pt], i) => ({ id: cat + "-" + i, cat, en, pt })));
+const catName = id => (CATS.find(c => c[0] === id) || [, "Minhas frases"])[1];
+const modeName = id => id === "pron" ? "Pronúncia" : (MODES.find(m => m.id === id) || {}).name || id;
+
+/* =================== voice output (SpeechSynthesis) =================== */
+const tts = { ok: "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined", voices: [], voice: null, loaded: false };
+const isNatural = v => /natural|neural|online|google|enhanced|premium/i.test(v.name) || !v.localService;
+function vScore(v) {
+  let s = 0;
+  if (/natural|neural/i.test(v.name)) s += 100;
+  if (/enhanced|premium/i.test(v.name)) s += 80;
+  if (/online/i.test(v.name) || !v.localService) s += 50;
+  if (/google/i.test(v.name)) s += 40;
+  if (v.lang.replace("_", "-") === S.lang) s += 10;
+  return s;
+}
+function loadVoices() {
+  if (!tts.ok) return;
+  const all = speechSynthesis.getVoices();
+  if (all.length) tts.loaded = true;
+  tts.voices = all.filter(v => /^en([-_]|$)/i.test(v.lang)).sort((a, b) => vScore(b) - vScore(a));
+  tts.voice = tts.voices.find(v => v.voiceURI === S.voiceURI) || tts.voices[0] || null;
+  if (view.name === "settings") render();
+}
+let lastSpoken = "";
+function speak(text, slow) {
+  if (!tts.ok) { toast("Este navegador não lê texto em voz alta."); return; }
+  lastSpoken = text;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (tts.voice) { u.voice = tts.voice; u.lang = tts.voice.lang; } else u.lang = S.lang;
+    u.rate = slow ? Math.max(0.5, S.rate * 0.75) : S.rate; u.pitch = S.pitch; u.volume = S.volume;
+    u.onend = u.onerror = () => updateTtsButtons();
+    speechSynthesis.speak(u);
+    setTimeout(updateTtsButtons, 120);
+  } catch (e) { toast("Não foi possível reproduzir o áudio."); }
+}
+function ttsPauseToggle() {
+  if (!tts.ok) return;
+  if (speechSynthesis.paused) speechSynthesis.resume(); else if (speechSynthesis.speaking) speechSynthesis.pause();
+  setTimeout(updateTtsButtons, 80);
+}
+function ttsStop() { if (tts.ok) speechSynthesis.cancel(); setTimeout(updateTtsButtons, 80); }
+function updateTtsButtons() {
+  const b = $("#ttsPause"); if (!b || !tts.ok) return;
+  const paused = speechSynthesis.paused;
+  b.replaceChildren(icon(paused ? "play" : "pause"), paused ? "Continuar" : "Pausar");
+  b.disabled = !speechSynthesis.speaking;
+  const s = $("#ttsStop"); if (s) s.disabled = !speechSynthesis.speaking;
+}
+function ttsControls(text) {
+  return h("div", { class: "row" },
+    h("button", { class: "btn sm", type: "button", onclick: () => speak(text) }, icon("repeat"), "Ouvir novamente"),
+    h("button", { class: "btn sm", type: "button", id: "ttsPause", onclick: ttsPauseToggle }, icon("pause"), "Pausar"),
+    h("button", { class: "btn sm", type: "button", id: "ttsStop", onclick: ttsStop }, icon("stop"), "Parar"));
+}
+
+/* =================== voice input (Web Speech API) =================== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const REC_ERR = {
+  "not-allowed": "O microfone foi bloqueado. Clique no cadeado ao lado do endereço, permita o microfone e tente de novo. Veja “Como permitir o microfone” em Configurações.",
+  "service-not-allowed": "O navegador não liberou o reconhecimento de fala nesta página. Abra o app por um endereço https (por exemplo, GitHub Pages) no Chrome ou no Edge.",
+  "no-speech": "Não ouvi nada. Confira se o microfone certo está selecionado e fale logo depois de clicar.",
+  "audio-capture": "Nenhum microfone encontrado. Conecte um microfone e tente de novo.",
+  "network": "O reconhecimento de fala do navegador precisa de internet. Verifique a conexão.",
+  "language-not-supported": "Este navegador não reconhece o idioma escolhido. Troque entre en-US e en-GB em Configurações."
+};
+const mic = { on: false, want: false, rec: null, mode: null, base: "", seg: "", elapsed: 0, segStart: 0, alts: [], err: null, timer: null, onDone: null, restarts: 0 };
+const micSeconds = () => mic.elapsed + (mic.on ? (Date.now() - mic.segStart) / 1000 : 0);
+function micStart(mode, baseText, onDone) {
+  if (!SR || mic.want) return;
+  Object.assign(mic, { want: true, mode, base: baseText ? baseText.trim() : "", seg: "", elapsed: 0, alts: [], err: null, onDone, restarts: 0 });
+  startRec();
+  clearInterval(mic.timer);
+  mic.timer = setInterval(() => {
+    const t = $("#micClock"); if (t) t.textContent = fmtClock(micSeconds());
+    if (mode === "talk" && micSeconds() > 300) micStop(); // ponytail: 5-minute cap per answer
+  }, 250);
+  render();
+}
+function startRec() {
+  const r = new SR();
+  r.lang = S.lang; r.interimResults = true;
+  r.continuous = mic.mode === "talk"; r.maxAlternatives = mic.mode === "pron" ? 5 : 1;
+  r.onstart = () => { mic.on = true; mic.segStart = Date.now(); };
+  r.onresult = e => {
+    let seg = "";
+    for (let i = 0; i < e.results.length; i++) {
+      const res = e.results[i];
+      seg += res[0].transcript + " ";
+      if (mic.mode === "pron" && res.isFinal) for (let j = 0; j < res.length; j++) mic.alts.push(res[j].transcript.trim());
+    }
+    mic.seg = seg.replace(/\s+/g, " ").trim();
+    const ta = $("#answer"); if (ta) ta.value = [mic.base, mic.seg].filter(Boolean).join(" ");
+    const live = $("#heard"); if (live) live.textContent = mic.seg;
+  };
+  r.onerror = e => {
+    if (e.error === "aborted") return;
+    if (e.error === "no-speech" && mic.mode === "talk" && mic.restarts < 3) return; // keep listening through short silences
+    mic.err = REC_ERR[e.error] || ("Erro no reconhecimento de fala: " + e.error);
+    mic.want = false;
+  };
+  r.onend = () => {
+    if (mic.on) mic.elapsed += (Date.now() - mic.segStart) / 1000;
+    mic.on = false;
+    if (mic.seg) { mic.base = [mic.base, mic.seg].filter(Boolean).join(" "); mic.seg = ""; }
+    if (mic.want && mic.mode === "talk" && mic.restarts < 40) { mic.restarts++; try { r.start(); return; } catch (x) {} }
+    micFinish();
+  };
+  mic.rec = r;
+  try { r.start(); } catch (x) { mic.err = "Não foi possível iniciar o reconhecimento de fala."; mic.want = false; micFinish(); }
+}
+function micStop() { mic.want = false; try { mic.rec && mic.rec.stop(); } catch (x) {} }
+function micFinish() {
+  clearInterval(mic.timer); mic.want = false; mic.on = false;
+  const cb = mic.onDone; mic.onDone = null;
+  if (cb) cb({ text: mic.base, alts: mic.alts, seconds: mic.elapsed, err: mic.err });
+}
+
+/* =================== local speech analysis (rule-based) =================== */
+const FILLERS = [
+  ["uh", /\b(uh+|uhm+|er+|ah+|hmm+)\b/g], ["um", /\b(um+|umm+)\b/g],
+  ["like", /(?<!\b(?:would|i'd|we'd|you'd|they'd|he'd|she'd|feel|feels|felt|look|looks|looked|seem|seems|something|anything|things|just|sounds|sound|i|you|we|they|don't|didn't)\s)\blike\b/g],
+  ["you know", /(?<!\b(?:do|did|don't|if|let|what)\s)\byou know\b(?!\s+(?:what|how|that|who|why|where|when|the|about))/g],
+  ["basically", /\bbasically\b/g], ["actually", /\bactually\b/g], ["literally", /\bliterally\b/g],
+  ["kind of", /\bkind of\b/g], ["sort of", /\bsort of\b/g], ["i mean", /\bi mean\b(?!\s+(?:that|it))/g]
+];
+const HEDGES = /\b(maybe|i guess|i'm not sure|im not sure|sorry|a little bit|i think maybe|probably|perhaps)\b/g;
+const STOP = new Set("the a an and or but so to of in on at for with from by is are was were be been being it its this that these those i you we they he she my our your their me us them have has had do does did not no yes can could would should will just very really also there here what which who when where how than then as if about into over more most some any all one".split(" "));
+const STRUCT = {
+  situation: /\b(when|at the time|in my (previous|last|current) (job|role|company|position)|the (problem|challenge|situation|context|issue) (was|is)|we (had|faced)|there (was|were)|last year|a few years ago)\b/,
+  action: /\b(i (decided|led|created|implemented|organized|proposed|analyzed|analysed|started|talked|asked|built|designed|mapped|worked|interviewed|introduced|changed|focused)|so i|my role was|we (implemented|decided|created|started|changed|introduced|mapped))\b/,
+  result: /\b(as a result|resulted|the result|results|reduced|increased|improved|saved|cut|grew|dropped|went (down|up)|achieved|\d+\s?(%|percent)|percent)\b/,
+  learning: /\b(i learned|we learned|lesson|taught me|next time|if i (did|had) to do it again|learned that|takeaway)\b/
+};
+const STRUCT_NAME = { situation: "Situação", action: "Ação", result: "Resultado", learning: "Aprendizado" };
+const LEVEL_WPM = { iniciante: [70, 100], intermediario: [90, 120], avancado: [105, 135] }; // [lento abaixo de, ritmo esperado]
+
+function tokens(text) { return (text.toLowerCase().replace(/[’‘]/g, "'").match(/[a-z0-9']+%?/g) || []); }
+function analyze(text, seconds, prompt, mode) {
+  const words = tokens(text), n = words.length;
+  const norm = " " + words.join(" ") + " ";
+  const byFiller = {}; let fillers = 0;
+  for (const [k, re] of FILLERS) { const c = (norm.match(re) || []).length; if (c) { byFiller[k] = c; fillers += c; } }
+  const dups = []; for (let i = 1; i < n; i++) if (words[i] === words[i - 1] && !/^\d/.test(words[i])) dups.push(words[i]);
+  const freq = {}; words.forEach(w => { if (!STOP.has(w) && w.length > 3 && !/^\d/.test(w)) freq[w] = (freq[w] || 0) + 1; });
+  const overused = Object.entries(freq).filter(([, c]) => c >= Math.max(3, Math.ceil(n * 0.05))).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const m = MODES.find(x => x.id === mode);
+  const vocabUsed = m ? m.vocab.filter(v => norm.includes(" " + v.toLowerCase() + " ") || norm.includes(" " + v.toLowerCase() + "s ")) : [];
+  const vocabSuggest = m ? m.vocab.filter(v => !vocabUsed.includes(v)).slice(0, 5) : [];
+  const flat = words.join(" ");
+  const structure = Object.fromEntries(Object.entries(STRUCT).map(([k, re]) => [k, re.test(flat)]));
+  const hedges = (norm.match(HEDGES) || []).length;
+  const hasNumbers = /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|fifty|hundred|thousand|million|percent|half)\b/.test(flat);
+  const wpm = seconds >= 5 && n ? Math.round(n / (seconds / 60)) : null;
+  const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+  const punctuated = /[.!?]/.test(text) && sentences.length > 1;
+  const avgSentence = punctuated ? Math.round(n / sentences.length) : null;
+  const [slow, pace] = LEVEL_WPM[S.level] || LEVEL_WPM.intermediario;
+  const expected = Math.round((prompt ? prompt.sec : 60) * pace / 60);
+
+  const tips = [], positives = [];
+  const tip = (key, pt, en) => tips.push({ key, pt, en });
+  const good = (pt, en) => positives.push({ pt, en });
+  if (n < 8) tip("curta", "A resposta ficou muito curta para analisar. Tente falar pelo menos duas ou três frases completas.", "Try to say at least two or three full sentences.");
+  else if (n < expected * 0.4) tip("curta", `A resposta ficou curta para o tempo sugerido (${prompt ? prompt.sec : 60} s). Acrescente um exemplo concreto ou um detalhe.`, "Add one concrete example or detail to develop your answer.");
+  else if (n > expected * 1.8) tip("longa", "A resposta ficou longa para o tempo sugerido. Comece pela mensagem principal e corte detalhes secundários.", "Start with your main message and cut secondary details.");
+  if (n >= 20 && fillers / n > 0.04) tip("filler", `Foram detectados ${fillers} preenchimentos (${Object.keys(byFiller).join(", ")}). Troque-os por uma pausa curta: o silêncio soa mais seguro.`, "Replace filler words with a short pause. Silence sounds confident.");
+  if (wpm && wpm < slow && n >= 15) tip("ritmo", `Ritmo de cerca de ${wpm} palavras por minuto, mais lento que o esperado para o seu nível. Ensaiar frases-chave em voz alta ajuda a ganhar fluidez.`, "Practice your key sentences out loud to speak more fluently.");
+  if (wpm && wpm > 175) tip("ritmo", `Ritmo de cerca de ${wpm} palavras por minuto, rápido para uma reunião. Faça pausas entre as ideias para o ouvinte acompanhar.`, "Slow down a little and pause between ideas.");
+  if (prompt && prompt.story) {
+    const miss = Object.keys(structure).filter(k => !structure[k]);
+    if (miss.length) tip("estrutura", "Para histórias, use a estrutura situação → ação → resultado → aprendizado. Indicadores ausentes nesta resposta: " + miss.map(k => STRUCT_NAME[k].toLowerCase()).join(", ") + ".", "Use the structure: situation, action, result and lesson learned.");
+  }
+  if (n >= 25 && !hasNumbers && (mode === "meeting" || mode === "presentation" || (prompt && prompt.story))) tip("dados", "Inclua um número ou dado (prazo, porcentagem, quantidade). Dados aumentam a credibilidade.", "Include one number or piece of data to make your point stronger.");
+  if (hedges >= 2) tip("confianca", "Há várias expressões de hesitação (maybe, I guess, sorry…). Prefira afirmações diretas, como “I recommend…” ou “In my experience…”.", "Use direct statements, like I recommend, or in my experience.");
+  if (overused.length) tip("repeticao", "Palavras repetidas com frequência: " + overused.map(([w, c]) => `${w} (${c}x)`).join(", ") + ". Varie com sinônimos ou reorganize a frase.", "Try to vary the words you repeat most.");
+  if (avgSentence && avgSentence > 28) tip("frases", `As frases têm em média ${avgSentence} palavras. Frases mais curtas ficam mais claras.`, "Use shorter sentences to be clearer.");
+  if (m && vocabUsed.length === 0 && n >= 25) tip("vocab", "Experimente usar uma das expressões sugeridas: " + vocabSuggest.slice(0, 3).join(", ") + ".", "Try using one of the suggested expressions.");
+
+  if (n >= expected * 0.7 && n <= expected * 1.5) good("O tamanho da resposta combinou com o tempo sugerido.", "Your answer had a good length.");
+  if (n >= 20 && fillers / n <= 0.02) good("Poucos preenchimentos: a fala soou direta.", "You used very few filler words.");
+  if (vocabUsed.length) good("Bom uso de vocabulário profissional: " + vocabUsed.slice(0, 3).join(", ") + ".", "Good use of professional vocabulary, like " + vocabUsed.slice(0, 2).join(" and ") + ".");
+  if (prompt && prompt.story && structure.result) good("Você incluiu um resultado na história.", "Great job including a result in your story.");
+  if (hasNumbers && n >= 20) good("Você usou dados ou números para apoiar a mensagem.", "You used numbers to support your message.");
+  if (wpm && wpm >= slow && wpm <= 175) good(`Ritmo confortável, cerca de ${wpm} palavras por minuto.`, "Your speaking pace was comfortable.");
+
+  return { n, seconds, wpm, fillers, byFiller, dups, overused, vocabUsed, vocabSuggest, structure, hedges, hasNumbers, expected, tips, positives };
+}
+function coachFeedback(a) {
+  const pos = a.positives[0], t = a.tips.slice(0, 2);
+  const en = [pos ? pos.en : (a.n ? "Thanks for your answer." : ""), ...t.map(x => x.en), t.length ? "Try again and focus on one thing at a time." : "Keep up the good work and try the next prompt."].filter(Boolean).join(" ");
+  const pt = [pos ? pos.pt : "", ...t.map(x => x.pt)].filter(Boolean).join(" ");
+  return { en, pt };
+}
+
+/* =================== pronunciation comparison =================== */
+const CONTR = { "i'd": "i would", "i'm": "i am", "i've": "i have", "i'll": "i will", "let's": "let us", "it's": "it is", "that's": "that is", "what's": "what is",
+  "there's": "there is", "here's": "here is", "we're": "we are", "we've": "we have", "we'll": "we will", "we'd": "we would", "they're": "they are", "you're": "you are",
+  "you'd": "you would", "can't": "can not", "cannot": "can not", "won't": "will not", "didn't": "did not", "don't": "do not", "doesn't": "does not", "isn't": "is not",
+  "aren't": "are not", "wasn't": "was not", "haven't": "have not", "hadn't": "had not", "wouldn't": "would not", "shouldn't": "should not", "couldn't": "could not", "i'll": "i will" };
+const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const TENS = { 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety", 100: "one hundred" };
+function expandWord(w) {
+  w = w.toLowerCase().replace(/[’‘]/g, "'").replace(/^[^a-z0-9%']+|[^a-z0-9%']+$/g, "");
+  if (!w) return [];
+  let pct = false; if (w.endsWith("%")) { pct = true; w = w.slice(0, -1); }
+  let out;
+  if (CONTR[w]) out = CONTR[w].split(" ");
+  else if (/n't$/.test(w)) out = [w.slice(0, -3), "not"];
+  else if (/^\d+$/.test(w) && NUM[+w]) out = [NUM[+w]];
+  else if (/^\d+$/.test(w) && TENS[+w]) out = TENS[+w].split(" ");
+  else out = [w.replace(/'s$/, "s").replace(/'/g, "")];
+  if (pct) out.push("percent");
+  return out.filter(Boolean);
+}
+const splitDisplay = s => s.split(/\s+/).filter(Boolean).map(d => ({ disp: d, toks: expandWord(d) })).filter(x => x.toks.length);
+function lev(a, b) {
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[n];
+}
+function align(T, R) {
+  const m = T.length, n = R.length, D = [];
+  for (let i = 0; i <= m; i++) { D[i] = []; for (let j = 0; j <= n; j++) D[i][j] = i === 0 ? j : j === 0 ? i : 0; }
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (T[i - 1] === R[j - 1] ? 0 : 1));
+  const ops = new Array(m).fill(null), extra = []; let i = m, j = n;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && D[i][j] === D[i - 1][j - 1] + (T[i - 1] === R[j - 1] ? 0 : 1)) { ops[i - 1] = T[i - 1] === R[j - 1] ? { t: "ok" } : { t: "sub", heard: R[j - 1] }; i--; j--; }
+    else if (i > 0 && D[i][j] === D[i - 1][j] + 1) { ops[i - 1] = { t: "del" }; i--; }
+    else { extra.unshift(R[j - 1]); j--; }
+  }
+  return { cost: D[m][n], ops, extra };
+}
+function comparePron(target, alts) {
+  const disp = splitDisplay(target), T = [];
+  disp.forEach((d, di) => d.toks.forEach(t => T.push({ t, di })));
+  let best = null;
+  for (const alt of [...new Set(alts)]) {
+    const a = align(T.map(x => x.t), alt.split(/\s+/).flatMap(expandWord));
+    if (!best || a.cost < best.cost) best = { ...a, heard: alt };
+  }
+  const words = disp.map(d => ({ disp: d.disp, state: "ok", heard: [] }));
+  T.forEach((x, k) => {
+    const op = best.ops[k], w = words[x.di];
+    if (op.t === "ok") return;
+    if (op.t === "sub") { const close = lev(x.t, op.heard) / Math.max(x.t.length, op.heard.length) <= 0.4; if (w.state !== "miss") w.state = close ? "close" : "miss"; w.heard.push(op.heard); }
+    else w.state = "miss";
+  });
+  return { target, words, ok: words.filter(w => w.state === "ok").length, total: words.length, heard: best.heard, extra: best.extra };
+}
+const PRON_TIPS = [
+  { re: /th/, tip: "“th”: ponta da língua entre os dentes e sopre (think, the, that). Evite trocar por “f”, “t” ou “d”." },
+  { re: /[^aeiou]ed$/, tip: "Final “-ed” normalmente não vira sílaba extra: soa /t/ (worked) ou /d/ (improved); só vira /ɪd/ depois de t ou d (needed)." },
+  { re: /^(st|sp|sc|sk|sm|sn|sl|sw)/, tip: "Não acrescente “e” antes de “s” + consoante: “start”, não “estart”; “speak”, não “espeak”." },
+  { re: /[^s]s$/, tip: "Pronuncie o “s” final (months, costs, teams): ele marca plural ou verbo." },
+  { re: /[bdgkpt]$|ck$/, tip: "Termine na consoante, sem acrescentar “i” no fim (“big”, não “bigui”; “work”, não “worki”)." },
+  { re: /^r/, tip: "“r” inicial em inglês: a língua não encosta no céu da boca (review, results)." },
+  { re: /l$/, tip: "“l” final não vira “u”: encoste a ponta da língua atrás dos dentes de cima (goal, level, deal)." },
+  { re: /ee|ea/, tip: "Em “ee/ea” (team, need) a vogal é mais longa que o “i” curto de “it”." },
+  { re: /^h/, tip: "“h” inicial não é mudo: é um sopro leve de ar antes da vogal (have, how, help)." }
+];
+function pronTips(words) {
+  const miss = words.filter(w => w.state !== "ok").map(w => w.disp.toLowerCase().replace(/[^a-z']/g, "")), out = [];
+  for (const t of PRON_TIPS) { const hit = miss.find(w => t.re.test(w) && !out.some(o => o.word === w)); if (hit && out.length < 3) out.push({ word: hit, tip: t.tip }); }
+  return out;
+}
+const hardWords = () => Object.entries(S.hard).filter(([, v]) => v.streak < 2).sort((a, b) => b[1].miss - a[1].miss).map(([w]) => w);
+
+/* =================== sessions & progress =================== */
+let activeSince = Date.now();
+function logSession(s) {
+  const practiceSec = Math.min(600, Math.max(s.dur || 0, (Date.now() - activeSince) / 1000));
+  activeSince = Date.now();
+  S.sessions.push({ id: uid(), t: Date.now(), practiceSec: Math.round(practiceSec), ...s });
+  save();
+}
+const daySec = key => S.sessions.filter(s => dayKey(s.t) === key).reduce((a, s) => a + (s.practiceSec || 0), 0);
+function streak() {
+  const days = new Set(S.sessions.map(s => dayKey(s.t)));
+  const d = new Date(); if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0; while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* =================== navigation =================== */
+let view = { name: "home" };
+const NAV = [["home", "Início", "home"], ["modes", "Praticar", "mic"], ["phrases", "Frases", "book"], ["pron", "Pronúncia", "target"], ["progress", "Progresso", "chart"], ["settings", "Configurações", "gear"]];
+function go(name, params) {
+  if (mic.want) micStop();
+  if (tts.ok) try { speechSynthesis.cancel(); } catch (e) {}
+  view = { name, ...(params || {}) }; activeSince = Date.now();
+  render(); window.scrollTo(0, 0);
+}
+function render() {
+  const nav = $("#nav");
+  nav.replaceChildren(...NAV.map(([id, label, ic]) => {
+    const cur = view.name === id || (id === "modes" && view.name === "practice") || (id === "phrases" && view.name === "saved");
+    return h("button", { type: "button", "aria-current": cur ? "page" : null, "aria-label": label, onclick: () => go(id) }, icon(ic), h("span", { text: label }));
+  }));
+  $("#main").replaceChildren((VIEWS[view.name] || VIEWS.home)());
+  updateTtsButtons();
+}
+
+/* =================== views =================== */
+const VIEWS = {};
+function sessionLine(s) {
+  return h("div", { class: "li" },
+    h("div", { class: "row between" }, h("b", { text: modeName(s.mode) }), h("span", { class: "small muted", text: fmtDate(s.t) })),
+    h("span", { class: "small", lang: "en", text: s.prompt }),
+    h("span", { class: "small muted", text: [s.words + " palavras", s.wpm ? s.wpm + " palavras/min" : null, s.kind === "pron" && s.score ? s.score + " reconhecidas" : null].filter(Boolean).join(" · ") }));
+}
+function supportNotes() {
+  const out = [];
+  if (!SR) out.push(h("div", { class: "warnbox", text: "Este navegador não tem reconhecimento de fala. Use Chrome ou Edge (computador ou Android) ou Safari (iPhone). Enquanto isso, você pode digitar ou colar suas respostas." }));
+  if (!tts.ok) out.push(h("div", { class: "warnbox", text: "Este navegador não lê texto em voz alta, então o coach não poderá falar. O feedback continua aparecendo na tela." }));
+  if (!storageOk) out.push(h("div", { class: "errbox", text: "O armazenamento local está bloqueado (janela anônima ou dados do site desativados). Seu progresso não será salvo." }));
+  return out;
+}
+
+VIEWS.home = () => {
+  const today = daySec(dayKey(Date.now())) / 60, goal = S.dailyMin || 10, pct = Math.min(100, Math.round(today / goal * 100));
+  const last = [...S.sessions].reverse().slice(0, 3);
+  return h("div", { class: "stack" },
+    h("div", { class: "hero" }, h("span", { class: "label", text: S.name ? "Olá, " + S.name : "Bem-vindo" }),
+      h("h1", { text: "Coach de Fala Profissional" }), h("p", { text: "Pratique inglês para reuniões, entrevistas e apresentações" })),
+    ...supportNotes(),
+    h("div", { class: "panel stack", style: "gap:8px" },
+      h("div", { class: "row between" }, h("b", { text: "Meta de hoje" }), h("span", { class: "timer small", text: Math.floor(today) + " de " + goal + " min" })),
+      h("div", { class: "goalbar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-label": "Progresso da meta diária" }, h("span", { style: "width:" + pct + "%" })),
+      h("span", { class: "small muted", text: pct >= 100 ? "Meta do dia cumprida." : streak() ? "Sequência atual: " + streak() + (streak() === 1 ? " dia." : " dias.") : "Pratique hoje para começar uma sequência." })),
+    h("div", { class: "actions" },
+      h("button", { class: "btn primary", type: "button", onclick: () => go("modes") }, icon("mic"), "Começar prática"),
+      h("button", { class: "btn", type: "button", onclick: () => go("progress") }, icon("chart"), "Meu progresso"),
+      h("button", { class: "btn", type: "button", onclick: () => go("saved") }, icon("star"), "Frases salvas"),
+      h("button", { class: "btn", type: "button", onclick: () => go("settings") }, icon("gear"), "Configurações")),
+    h("h2", { text: "Últimos treinos" }),
+    last.length ? h("div", { class: "list" }, last.map(sessionLine)) : h("p", { class: "muted", text: "Nenhum treino ainda. Comece por “Começar prática”." }));
+};
+
+VIEWS.modes = () => {
+  const rec = GOAL_MODE[S.goal];
+  return h("div", { class: "stack" },
+    h("h1", { text: "Escolha o modo de prática" }),
+    h("p", { class: "muted", text: "Cada modo tem 12 ou mais situações. Responda falando; o app transcreve, analisa e o coach comenta em voz alta." }),
+    h("div", { class: "cards" }, MODES.map(m => h("button", { class: "card" + (m.id === rec ? " rec" : ""), type: "button", onclick: () => go("practice", { mode: m.id, idx: 0 }) },
+      m.id === rec ? h("span", { class: "label", text: "Recomendado para o seu objetivo" }) : null,
+      h("h3", { text: m.name }), h("span", { class: "small muted", text: m.desc }), h("span", { class: "small", text: m.prompts.length + " situações" })))),
+    h("div", { class: "panel row between" }, h("span", { text: "Quer treinar a pronúncia de frases prontas?" }), h("button", { class: "btn", type: "button", onclick: () => go("pron") }, icon("target"), "Treino de pronúncia")));
+};
+
+VIEWS.practice = () => {
+  const m = MODES.find(x => x.id === view.mode) || MODES[0], p = m.prompts[view.idx % m.prompts.length];
+  const recording = mic.want && mic.mode === "talk";
+  const move = d => { view.idx = (view.idx + d + m.prompts.length) % m.prompts.length; view.result = null; view.text = ""; view.showPt = false; go("practice", view); };
+  const onDone = r => {
+    view.micErr = r.err || null;
+    view.text = r.text; view.seconds = (view.seconds || 0) + r.seconds; render();
+  };
+  const ta = h("textarea", { id: "answer", lang: "en", "aria-label": "Sua resposta em inglês", readonly: recording ? true : null,
+    placeholder: "Clique em Falar ou digite/cole sua resposta em inglês aqui.", oninput: e => view.text = e.target.value });
+  ta.value = recording ? [mic.base, mic.seg].filter(Boolean).join(" ") : (view.text || "");
+  const r = view.result;
+  return h("div", { class: "stack" },
+    h("div", { class: "row between" }, h("button", { class: "btn ghost sm", type: "button", onclick: () => go("modes") }, icon("prev"), "Modos"),
+      h("span", { class: "label", text: m.name + " · " + (view.idx % m.prompts.length + 1) + " de " + m.prompts.length })),
+    h("div", { class: "panel stack" },
+      h("p", { class: "prompt", lang: "en", text: p.en }),
+      view.showPt ? h("p", { class: "pt", text: p.pt }) : null,
+      h("div", { class: "row" },
+        h("button", { class: "btn sm", type: "button", onclick: () => speak(p.en) }, icon("speaker"), "Ouvir pergunta"),
+        h("button", { class: "btn ghost sm", type: "button", "aria-expanded": view.showPt ? "true" : "false", onclick: () => { view.showPt = !view.showPt; render(); } }, view.showPt ? "Ocultar português" : "Ver em português"),
+        h("span", { class: "small muted", text: "Tempo sugerido: " + fmtClock(p.sec) + (p.story ? " · conte uma história" : "") })),
+      h("div", {}, h("span", { class: "label", text: "Vocabulário sugerido" }), h("div", { class: "vocab", style: "margin-top:6px" }, m.vocab.slice(0, 8).map(v => h("span", { class: "tag", lang: "en", text: v }))))),
+    ...supportNotes().slice(0, 1),
+    h("div", { class: "panel stack" },
+      SR ? h("div", { class: "mic" },
+        h("button", { class: "recbtn" + (recording ? " on" : ""), type: "button", "aria-pressed": recording ? "true" : "false",
+          onclick: () => recording ? micStop() : (view.micErr = null, micStart("talk", ta.value, onDone)) }, icon(recording ? "stop" : "mic"), recording ? "Parar" : "Falar"),
+        recording ? h("span", { class: "live", role: "status" }, "Microfone ativo · ", h("span", { id: "micClock", text: fmtClock(micSeconds()) }))
+          : h("span", { class: "small muted", text: "Primeira vez? O navegador vai pedir o microfone: clique em Permitir." })) : null,
+      view.micErr && !recording ? h("div", { class: "errbox", role: "alert", text: view.micErr }) : null,
+      h("div", { class: "field" }, h("label", { for: "answer", text: "Transcrição (edite à vontade antes de analisar)" }), ta),
+      h("div", { class: "row between" },
+        h("span", { class: "small muted timer", text: view.seconds ? "Fala gravada: " + fmtClock(view.seconds) : "Sem gravação: palavras por minuto não serão calculadas." }),
+        h("div", { class: "row" },
+          h("button", { class: "btn ghost sm", type: "button", disabled: recording ? true : null, onclick: () => { view.text = ""; view.seconds = 0; view.result = null; render(); } }, "Limpar"),
+          h("button", { class: "btn primary", type: "button", disabled: recording ? true : null, onclick: () => runAnalysis(m, p) }, "Analisar resposta")))),
+    r ? resultBlock(r, m, p) : null,
+    h("div", { class: "row between" },
+      h("button", { class: "btn", type: "button", onclick: () => move(-1) }, icon("prev"), "Anterior"),
+      h("button", { class: "btn", type: "button", onclick: () => move(1) }, "Próxima", icon("next"))));
+};
+function runAnalysis(m, p) {
+  const text = (($("#answer") || {}).value || "").trim();
+  if (!text) { toast("Grave ou escreva sua resposta antes de analisar."); return; }
+  view.text = text;
+  const a = analyze(text, view.seconds || 0, p, m.id);
+  a.fb = coachFeedback(a);
+  view.result = a;
+  logSession({ kind: "fala", mode: m.id, prompt: p.en, text, words: a.n, dur: Math.round(view.seconds || 0), wpm: a.wpm, fillers: a.fillers });
+  render();
+  const el = $("#result"); if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  speak(a.fb.en);
+}
+function resultBlock(a, m, p) {
+  const stat = (v, l) => h("div", {}, h("b", { text: v }), h("span", { class: "small muted", text: l }));
+  return h("section", { class: "stack", id: "result", "aria-live": "polite" },
+    h("div", { class: "coach" }, h("span", { class: "label", text: "Coach" }),
+      h("p", { class: "en", lang: "en", text: a.fb.en }), a.fb.pt ? h("p", { class: "small muted", text: a.fb.pt }) : null,
+      tts.ok ? ttsControls(a.fb.en) : null),
+    h("h2", { text: "Indicadores" }),
+    h("div", { class: "stats" },
+      stat(a.n, "palavras"), stat(a.seconds ? fmtClock(a.seconds) : "—", "duração da fala"), stat(a.wpm ?? "—", "palavras por minuto"),
+      stat(a.fillers, "preenchimentos"), stat(a.dups.length + a.overused.length, "repetições"), stat(a.vocabUsed.length, "termos profissionais")),
+    a.fillers ? h("p", { class: "small muted", text: "Preenchimentos detectados: " + Object.entries(a.byFiller).map(([k, c]) => `${k} (${c}x)`).join(", ") + "." }) : null,
+    a.dups.length ? h("p", { class: "small muted", text: "Palavras repetidas em sequência: " + a.dups.join(", ") + "." }) : null,
+    h("div", { class: "stack", style: "gap:6px" }, h("span", { class: "label", text: "Estrutura (situação, ação, resultado, aprendizado)" }),
+      h("ul", { class: "check" }, Object.keys(STRUCT).map(k => h("li", { class: a.structure[k] ? "yes" : "" }, a.structure[k] ? "✓" : "○", STRUCT_NAME[k])))),
+    h("div", { class: "stack", style: "gap:6px" }, h("span", { class: "label", text: "Vocabulário profissional" }),
+      h("div", { class: "vocab" }, a.vocabUsed.map(v => h("span", { class: "tag used", lang: "en", text: v + " ✓" })), a.vocabSuggest.map(v => h("span", { class: "tag", lang: "en", text: v })))),
+    a.tips.length ? h("div", { class: "stack", style: "gap:6px" }, h("h3", { text: "Sugestões" }), h("ol", { class: "tips" }, a.tips.slice(0, 4).map(t => h("li", { text: t.pt }))))
+      : h("p", { class: "okbox", text: "Nenhuma sugestão prioritária pelos indicadores desta resposta." }),
+    h("p", { class: "small muted", text: "Estes são indicadores automáticos baseados em regras e na transcrição do navegador. Eles não avaliam gramática nem pronúncia com precisão e podem errar, principalmente se o reconhecimento entendeu algo diferente do que você disse." }),
+    h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: () => { view.result = null; view.text = ""; view.seconds = 0; render(); window.scrollTo(0, 0); } }, icon("repeat"), "Tentar de novo")));
+}
+
+VIEWS.phrases = () => {
+  const cat = view.cat || "all", q = (view.q || "").toLowerCase();
+  const list = PHRASES.filter(p => (cat === "all" || p.cat === cat) && (!q || p.en.toLowerCase().includes(q) || p.pt.toLowerCase().includes(q)));
+  return h("div", { class: "stack" },
+    h("h1", { text: "Banco de frases" }),
+    h("p", { class: "muted", text: PHRASES.length + " frases profissionais. Ouça, favorite e treine a pronúncia." }),
+    h("div", { class: "row" }, h("button", { class: "chip", type: "button", "aria-pressed": cat === "all" ? "true" : "false", onclick: () => { view.cat = "all"; render(); } }, "Todas"),
+      CATS.map(([id, name]) => h("button", { class: "chip", type: "button", "aria-pressed": cat === id ? "true" : "false", onclick: () => { view.cat = id; render(); } }, name))),
+    h("div", { class: "field" }, h("label", { for: "q", class: "small", text: "Buscar" }), h("input", { type: "text", id: "q", value: view.q || "", placeholder: "Ex.: agree, resultado, pilot",
+      oninput: e => { view.q = e.target.value; const pos = e.target.selectionStart; render(); const el = $("#q"); el.focus(); el.setSelectionRange(pos, pos); } })),
+    list.length ? h("div", { class: "list" }, list.map(phraseRow)) : h("p", { class: "muted", text: "Nenhuma frase encontrada." }));
+};
+function phraseRow(p) {
+  const fav = S.favorites.includes(p.id);
+  return h("div", { class: "li" },
+    h("b", { lang: "en", text: p.en }), h("span", { class: "small muted", text: p.pt }),
+    h("div", { class: "acts" },
+      h("button", { class: "btn ghost sm", type: "button", onclick: () => speak(p.en), "aria-label": "Ouvir: " + p.en }, icon("speaker"), "Ouvir"),
+      p.custom ? h("button", { class: "btn ghost sm", type: "button", onclick: () => { S.custom = S.custom.filter(c => c.id !== p.id); save(); render(); } }, icon("trash"), "Excluir")
+        : h("button", { class: "btn ghost sm fav", type: "button", "aria-pressed": fav ? "true" : "false", onclick: () => { S.favorites = fav ? S.favorites.filter(x => x !== p.id) : [...S.favorites, p.id]; save(); render(); toast(fav ? "Removida das favoritas." : "Salva nas favoritas."); } }, icon("star"), fav ? "Favorita" : "Favoritar"),
+      h("button", { class: "btn ghost sm", type: "button", onclick: () => go("pron", { src: "one", one: p.en }) }, icon("target"), "Treinar")));
+}
+VIEWS.saved = () => {
+  const favs = PHRASES.filter(p => S.favorites.includes(p.id));
+  const mine = S.custom.map(c => ({ ...c, custom: true }));
+  return h("div", { class: "stack" },
+    h("h1", { text: "Frases salvas" }),
+    h("h2", { text: "Favoritas (" + favs.length + ")" }),
+    favs.length ? h("div", { class: "list" }, favs.map(phraseRow)) : h("p", { class: "muted", text: "Nenhuma favorita. No Banco de frases, toque em Favoritar." }),
+    h("h2", { text: "Minhas frases (" + mine.length + ")" }),
+    h("p", { class: "small muted", text: "Guarde frases que você quer dizer em reuniões reais. Não inclua nomes ou dados confidenciais de clientes." }),
+    h("form", { class: "panel stack", onsubmit: e => {
+      e.preventDefault(); const en = $("#newEn").value.trim(); if (!en) { toast("Escreva a frase em inglês."); return; }
+      S.custom.push({ id: "c-" + uid(), en, pt: $("#newPt").value.trim() }); save(); toast("Frase salva."); render(); } },
+      h("div", { class: "field" }, h("label", { for: "newEn", text: "Frase em inglês" }), h("input", { type: "text", id: "newEn", lang: "en", maxlength: "300" })),
+      h("div", { class: "field" }, h("label", { for: "newPt", text: "Tradução ou observação (opcional)" }), h("input", { type: "text", id: "newPt", maxlength: "300" })),
+      h("button", { class: "btn primary", type: "submit", style: "align-self:flex-start" }, "Salvar frase")),
+    mine.length ? h("div", { class: "list" }, mine.map(phraseRow)) : null);
+};
+
+VIEWS.pron = () => {
+  const src = view.src || "intro";
+  const sources = [...CATS.map(([id, name]) => [id, name]), ["fav", "Favoritas"], ["mine", "Minhas frases"], ["hard", "Palavras difíceis"]];
+  let list;
+  if (src === "one") list = [view.one];
+  else if (src === "fav") list = PHRASES.filter(p => S.favorites.includes(p.id)).map(p => p.en);
+  else if (src === "mine") list = S.custom.map(c => c.en);
+  else if (src === "hard") list = hardWords();
+  else list = PHRASES.filter(p => p.cat === src).map(p => p.en);
+  const idx = view.idx || 0, target = list.length ? list[idx % list.length] : null;
+  const recording = mic.want && mic.mode === "pron";
+  const r = view.res && view.res.target === target ? view.res : null;
+  const pick = id => { view.src = id; view.idx = 0; view.res = null; view.err = null; render(); };
+  const onDone = res => {
+    if (view.audio && view.audio.stop) view.audio.stop();
+    if (res.err) { view.err = res.err; render(); return; }
+    if (!res.alts.length) { view.err = REC_ERR["no-speech"]; render(); return; }
+    const c = comparePron(target, res.alts); view.res = c; view.err = null;
+    for (const w of c.words) {
+      const k = w.disp.toLowerCase().replace(/[^a-z']/g, ""); if (k.length < 2) continue;
+      if (w.state === "ok") { if (S.hard[k]) S.hard[k].streak = (S.hard[k].streak || 0) + 1; }
+      else { const hw = S.hard[k] || { miss: 0, streak: 0 }; hw.miss++; hw.streak = 0; S.hard[k] = hw; }
+    }
+    logSession({ kind: "pron", mode: "pron", prompt: target, text: c.heard, words: tokens(c.heard).length, dur: Math.round(res.seconds), wpm: null, fillers: null, score: c.ok + "/" + c.total });
+    render();
+  };
+  const startPron = async () => {
+    view.err = null; view.res = null; if (view.audioUrl) { URL.revokeObjectURL(view.audioUrl); view.audioUrl = null; }
+    view.audio = await recordForPlayback(url => { view.audioUrl = url; render(); });
+    micStart("pron", "", onDone);
+  };
+  let res = null;
+  if (view.err && !recording) res = h("div", { class: "errbox", role: "alert", text: view.err });
+  else if (r && !recording) {
+    const tips = pronTips(r.words);
+    res = h("section", { class: "panel stack", "aria-live": "polite" },
+      h("h3", { text: r.ok + " de " + r.total + " palavras reconhecidas como você pretendia" }),
+      h("div", { class: "words" }, r.words.map(w => h("span", { class: "w " + w.state, lang: "en" }, w.disp, w.state !== "ok" ? h("small", { text: w.heard.length ? "ouvido: " + w.heard.join(" ") : "não reconhecida" }) : null))),
+      h("div", { class: "legend" }, h("span", { class: "l-ok", text: "reconhecida" }), h("span", { class: "l-close", text: "parecida" }), h("span", { class: "l-miss", text: "precisa de atenção" })),
+      h("p", { class: "small" }, h("span", { class: "muted", text: "O reconhecimento entendeu: " }), h("span", { lang: "en", text: "“" + r.heard + "”" })),
+      tips.length ? h("div", { class: "stack", style: "gap:6px" }, h("span", { class: "label", text: "Dicas possíveis" }), h("ul", { class: "tips" }, tips.map(t => h("li", {}, h("b", { lang: "en", text: t.word + ": " }), t.tip)))) : null,
+      h("div", { class: "row" }, view.audioUrl ? h("audio", { controls: true, src: view.audioUrl, "aria-label": "Sua gravação" }) : null,
+        h("button", { class: "btn sm", type: "button", onclick: () => speak(target) }, icon("speaker"), "Ouvir modelo")),
+      h("p", { class: "small muted", text: "Isto mostra se o reconhecimento de fala do navegador entendeu cada palavra. Não é uma nota fonética: ele pode aceitar uma pronúncia imperfeita pelo contexto ou errar por causa de ruído." }));
+  }
+  return h("div", { class: "stack" },
+    h("h1", { text: "Treino de pronúncia" }),
+    ...supportNotes().slice(0, 1),
+    src !== "one" ? h("div", { class: "row" }, sources.map(([id, name]) => h("button", { class: "chip", type: "button", "aria-pressed": src === id ? "true" : "false", onclick: () => pick(id) },
+      name + (id === "hard" ? " (" + hardWords().length + ")" : id === "fav" ? " (" + S.favorites.length + ")" : id === "mine" ? " (" + S.custom.length + ")" : ""))))
+      : h("button", { class: "btn ghost sm", type: "button", style: "align-self:flex-start", onclick: () => pick("intro") }, icon("prev"), "Ver todas as categorias"),
+    !target ? h("p", { class: "muted", text: src === "hard" ? "Nenhuma palavra difícil registrada ainda." : "Nenhuma frase nesta lista ainda." }) :
+    h("div", { class: "panel stack" },
+      h("div", { class: "row between" }, h("span", { class: "label", text: "Frase " + (idx % list.length + 1) + " de " + list.length })),
+      h("p", { class: "target", lang: "en", text: target }),
+      h("div", { class: "row" },
+        h("button", { class: "btn sm", type: "button", onclick: () => speak(target) }, icon("speaker"), "Ouvir"),
+        h("button", { class: "btn sm", type: "button", onclick: () => speak(target, true) }, "Ouvir devagar"),
+        list.length > 1 ? h("button", { class: "btn ghost sm", type: "button", disabled: recording ? true : null, onclick: () => { view.idx = idx + 1; view.res = null; view.err = null; render(); } }, "Próxima", icon("next")) : null),
+      SR ? h("div", { class: "mic" },
+        h("button", { class: "recbtn" + (recording ? " on" : ""), type: "button", "aria-pressed": recording ? "true" : "false", onclick: () => recording ? micStop() : startPron() }, icon(recording ? "stop" : "mic"), recording ? "Parar" : "Falar"),
+        recording ? h("span", { class: "live", role: "status" }, "Microfone ativo · ", h("span", { id: "micClock", text: "0:00" })) : h("span", { class: "small muted", text: "Clique, leia a frase em voz alta e pare de falar. A gravação termina sozinha." }),
+        h("p", { class: "small muted", id: "heard", lang: "en", "aria-live": "polite" })) : null),
+    res);
+};
+async function recordForPlayback(onUrl) {
+  // Local copy of the attempt so the learner can hear themselves; it never leaves the page.
+  try {
+    if (!navigator.mediaDevices || !window.MediaRecorder) return null;
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = [], mr = new MediaRecorder(stream);
+    mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    mr.onstop = () => { stream.getTracks().forEach(t => t.stop()); if (chunks.length) onUrl(URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || "audio/webm" }))); };
+    mr.start();
+    return { stop: () => { try { mr.state !== "inactive" && mr.stop(); } catch (e) {} } };
+  } catch (e) { return null; }
+}
+
+VIEWS.progress = () => {
+  const ses = S.sessions, talk = ses.filter(s => s.kind === "fala");
+  const totalSec = ses.reduce((a, s) => a + (s.practiceSec || 0), 0);
+  const words = ses.reduce((a, s) => a + (s.words || 0), 0);
+  const w = talk.filter(s => s.wpm), avgWpm = w.length ? Math.round(w.reduce((a, s) => a + s.wpm, 0) / w.length) : null;
+  const stat = (v, l) => h("div", {}, h("b", { text: v }), h("span", { class: "small muted", text: l }));
+  const last = [...ses].reverse().slice(0, 10);
+  return h("div", { class: "stack" },
+    h("h1", { text: "Meu progresso" }),
+    h("p", { class: "muted", text: "Números do que você praticou neste navegador. São indicadores de prática, não uma nota de fluência." }),
+    h("div", { class: "stats" },
+      stat(ses.length, "sessões"), stat(Math.round(totalSec / 60) + " min", "tempo praticado"), stat(words, "palavras faladas"),
+      stat(avgWpm ?? "—", "média de palavras/min"), stat(streak() + (streak() === 1 ? " dia" : " dias"), "sequência atual")),
+    h("div", { class: "panel stack" }, h("h2", { text: "Minutos praticados nos últimos 14 dias" }), chart(),
+      h("span", { class: "small muted", text: "A linha tracejada é a sua meta diária (" + S.dailyMin + " min)." })),
+    h("h2", { text: "Últimos 10 treinos" }),
+    last.length ? h("div", { class: "tbl" }, h("table", {},
+      h("thead", {}, h("tr", {}, ["Data", "Modo", "Prompt", "Palavras", "Palavras/min"].map(t => h("th", { scope: "col", text: t })))),
+      h("tbody", {}, last.map(s => h("tr", {}, h("td", { class: "n", text: fmtDate(s.t) }), h("td", { text: modeName(s.mode) }), h("td", { lang: "en", text: s.prompt }),
+        h("td", { class: "n", text: s.kind === "pron" && s.score ? s.score : s.words }), h("td", { class: "n", text: s.wpm ?? "—" }))))))
+      : h("p", { class: "muted", text: "Nenhum treino ainda." }),
+    h("div", { class: "row" },
+      h("button", { class: "btn", type: "button", disabled: ses.length ? null : true, onclick: exportCSV }, icon("download"), "Exportar histórico (CSV)"),
+      view.confirmErase
+        ? h("span", { class: "row" }, h("span", { class: "small", text: "Apagar tudo? Não dá para desfazer." }),
+          h("button", { class: "btn danger", type: "button", onclick: () => { try { localStorage.removeItem(KEY); } catch (e) {} S = defaults(); save(); document.documentElement.dataset.theme = S.theme; view.confirmErase = false; toast("Todos os dados locais foram apagados."); render(); } }, icon("trash"), "Sim, apagar"),
+          h("button", { class: "btn ghost", type: "button", onclick: () => { view.confirmErase = false; render(); } }, "Cancelar"))
+        : h("button", { class: "btn danger", type: "button", onclick: () => { view.confirmErase = true; render(); } }, icon("trash"), "Apagar todos os dados locais")));
+};
+function chart() {
+  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i); days.push(d); }
+  const mins = days.map(d => daySec(dayKey(d)) / 60);
+  const goal = S.dailyMin || 10, max = Math.max(goal, ...mins) * 1.1;
+  const W = 340, H = 150, L = 26, B = 20, T = 8, bw = (W - L) / 14, y = v => T + (H - T - B) * (1 - v / max);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Minutos praticados por dia nos últimos 14 dias">`;
+  [0, max / 2, max].forEach(v => { s += `<line class="gl" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 4}" y="${y(v) + 3}" text-anchor="end">${Math.round(v)}</text>`; });
+  mins.forEach((v, i) => {
+    const x = L + i * bw + bw * 0.18, bh = Math.max(v > 0 ? 2 : 0, H - B - y(v));
+    s += `<rect class="bar" x="${x}" y="${H - B - bh}" width="${bw * 0.64}" height="${bh}" rx="2"><title>${days[i].toLocaleDateString("pt-BR")}: ${v.toFixed(1)} min</title></rect>`;
+    if (i % 2 === 1 || i === 13) s += `<text x="${x + bw * 0.32}" y="${H - 6}" text-anchor="middle">${days[i].getDate()}</text>`;
+  });
+  s += `<line class="goal" x1="${L}" x2="${W}" y1="${y(goal)}" y2="${y(goal)}"/></svg>`;
+  const wrap = h("div"); wrap.innerHTML = s; return wrap.firstChild;
+}
+function exportCSV() {
+  const head = ["data", "tipo", "modo", "prompt", "palavras", "duracao_s", "palavras_por_minuto", "preenchimentos", "tempo_pratica_s", "texto"];
+  const rows = S.sessions.map(s => [new Date(s.t).toLocaleString("pt-BR"), s.kind, modeName(s.mode), s.prompt, s.words, s.dur || 0, s.wpm ?? "", s.fillers ?? "", s.practiceSec || 0, s.text || ""]);
+  const esc = v => { v = String(v ?? ""); return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const csv = "﻿" + [head, ...rows].map(r => r.map(esc).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "coach-de-fala-historico-" + dayKey(Date.now()) + ".csv";
+  document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast("Histórico exportado.");
+}
+
+VIEWS.settings = () => {
+  const set = (k, v) => { S[k] = v; save(); };
+  const slider = (id, label, min, max, step) => h("div", { class: "field" },
+    h("label", { for: id }, label + ": ", h("span", { id: id + "V", class: "timer", text: Number(S[id]).toFixed(2) })),
+    h("input", { type: "range", id, min, max, step, value: S[id], oninput: e => { set(id, +e.target.value); $("#" + id + "V").textContent = (+e.target.value).toFixed(2); } }));
+  return h("div", { class: "stack" },
+    h("h1", { text: "Configurações" }),
+    h("p", { class: "small muted", text: "Tudo é salvo automaticamente, só neste navegador." }),
+    h("section", { class: "panel stack" }, h("h2", { text: "Perfil e metas" }),
+      h("div", { class: "grid2" },
+        h("div", { class: "field" }, h("label", { for: "name", text: "Seu nome" }), h("input", { type: "text", id: "name", value: S.name, maxlength: "40", oninput: e => set("name", e.target.value.trim()) })),
+        h("div", { class: "field" }, h("label", { for: "dailyMin", text: "Meta diária (minutos)" }), h("input", { type: "number", id: "dailyMin", min: "1", max: "240", value: S.dailyMin, oninput: e => { const v = Math.min(240, Math.max(1, parseInt(e.target.value, 10) || 10)); set("dailyMin", v); } })),
+        h("div", { class: "field" }, h("label", { for: "level", text: "Nível de inglês" }), h("select", { id: "level", onchange: e => set("level", e.target.value) }, Object.entries(LEVELS).map(([k, l]) => h("option", { value: k, selected: S.level === k ? true : null, text: l })))),
+        h("div", { class: "field" }, h("label", { for: "goal", text: "Objetivo" }), h("select", { id: "goal", onchange: e => set("goal", e.target.value) }, Object.entries(GOALS).map(([k, l]) => h("option", { value: k, selected: S.goal === k ? true : null, text: l })))))),
+    h("section", { class: "panel stack" }, h("h2", { text: "Voz e reconhecimento" }),
+      h("div", { class: "field" }, h("label", { for: "lang", text: "Idioma do reconhecimento de fala" }),
+        h("select", { id: "lang", onchange: e => { set("lang", e.target.value); loadVoices(); } }, [["en-US", "Inglês americano (en-US)"], ["en-GB", "Inglês britânico (en-GB)"]].map(([v, l]) => h("option", { value: v, selected: S.lang === v ? true : null, text: l })))),
+      !tts.ok ? h("p", { class: "warnbox", text: "Este navegador não tem síntese de voz." })
+        : !tts.loaded ? h("p", { class: "muted", text: "Carregando vozes do dispositivo…" })
+        : !tts.voices.length ? h("p", { class: "warnbox", text: "Nenhuma voz em inglês instalada neste aparelho. Veja abaixo como instalar." })
+        : h("div", { class: "field" }, h("label", { for: "voice", text: "Voz preferida" }),
+          h("div", { class: "row" }, h("select", { id: "voice", style: "flex:1;min-width:0", onchange: e => { set("voiceURI", e.target.value); loadVoices(); } },
+            tts.voices.map(v => h("option", { value: v.voiceURI, selected: tts.voice && tts.voice.voiceURI === v.voiceURI ? true : null, text: v.name + " · " + v.lang + (isNatural(v) ? " · natural" : "") }))),
+            h("button", { class: "btn sm", type: "button", onclick: () => speak("Hello! Let's review the key indicators before we propose any solutions.") }, icon("speaker"), "Testar"))),
+      tts.ok && tts.loaded && !tts.voices.some(isNatural) ? h("p", { class: "warnbox", text: "Só há vozes básicas neste navegador. As mais naturais e gratuitas estão no Microsoft Edge (Ava, Andrew, Jenny, Guy)." }) : null,
+      h("div", { class: "grid2" }, slider("rate", "Velocidade", 0.5, 1.5, 0.05), slider("pitch", "Tom", 0.5, 1.5, 0.05), slider("volume", "Volume", 0, 1, 0.05)),
+      h("p", { class: "small muted", text: "A qualidade da voz depende das vozes instaladas no aparelho e do navegador. Vozes marcadas como “natural” costumam ser online: o texto lido é enviado ao provedor da voz (Microsoft, Google ou Apple)." })),
+    h("section", { class: "panel stack" }, h("h2", { text: "Aparência" }),
+      h("div", { class: "row", role: "radiogroup", "aria-label": "Tema" }, [["dark", "Escuro"], ["light", "Claro"]].map(([v, l]) =>
+        h("button", { class: "chip", type: "button", role: "radio", "aria-checked": S.theme === v ? "true" : "false", "aria-pressed": S.theme === v ? "true" : "false",
+          onclick: () => { set("theme", v); document.documentElement.dataset.theme = v; render(); } }, l)))),
+    h("section", { class: "panel stack" }, h("h2", { text: "Como permitir o microfone" }),
+      h("ul", { class: "tips" },
+        h("li", { text: "Use Chrome ou Edge no computador ou Android, ou Safari no iPhone. O Firefox não tem reconhecimento de fala." }),
+        h("li", { text: "Ao tocar em Falar pela primeira vez, escolha Permitir. Se recusou sem querer, clique no cadeado ao lado do endereço e ative o Microfone." }),
+        h("li", { text: "No iPhone: Ajustes › Safari › Microfone › Permitir. O reconhecimento do Safari pode exigir o Siri ativado." }),
+        h("li", { text: "Prefira abrir o app por um endereço https (GitHub Pages). Aberto como arquivo do computador, alguns navegadores bloqueiam o microfone." }),
+        h("li", { text: "O reconhecimento de fala usa um serviço online do navegador (Google no Chrome, Microsoft no Edge, Apple no Safari): o áudio vai para esse serviço. O app em si não envia nada a ninguém." }))),
+    h("section", { class: "panel stack" }, h("h2", { text: "Como escolher ou instalar uma voz" }),
+      h("ul", { class: "tips" },
+        h("li", { text: "Escolha a voz acima e toque em Testar. Vozes com “Natural” no nome (Edge) soam mais humanas." }),
+        h("li", { text: "Windows: Configurações › Hora e idioma › Fala › Adicionar vozes (inglês)." }),
+        h("li", { text: "Android: Configurações › Acessibilidade › Conversão de texto em voz › instale os dados de voz em inglês do Google." }),
+        h("li", { text: "iPhone: Ajustes › Acessibilidade › Conteúdo Falado › Vozes › Inglês, e baixe uma voz “Aprimorada” ou “Premium”." }),
+        h("li", { text: "Depois de instalar, feche e abra o navegador de novo." }))));
+};
+
+/* =================== self-check (open with #selfcheck) =================== */
+function selfCheck() {
+  const ok = (c, m) => { if (!c) throw new Error("selfcheck: " + m); };
+  const a = analyze("Um, basically I would like to, you know, um, reduce costs. I'd like to listen to the team.", 10, MODES[0].prompts[0], "meeting");
+  ok(a.byFiller.um === 2 && a.byFiller.basically === 1 && a.byFiller["you know"] === 1 && !a.byFiller.like, "fillers");
+  const b = analyze("When I joined the company the problem was high costs. I decided to map the process. As a result we reduced costs by 12 percent. I learned that data matters.", 20, { sec: 60, story: true }, "interview");
+  ok(Object.values(b.structure).every(Boolean), "STAR");
+  const c = comparePron("After ninety days, costs went down by eight percent.", ["after 90 days costs went down by 8%"]);
+  ok(c.ok === c.total, "numbers/percent");
+  const d = comparePron("I think the payback period is around eight months.", ["I sink the payback period is around 8 month"]);
+  ok(d.words[1].state === "close" && d.words[8].state !== "ok", "close/miss");
+  ok(PHRASES.length >= 60 && MODES.every(m => m.prompts.length >= 12), "content size");
+  console.log("selfcheck: ok");
+  return "ok";
+}
+
+/* =================== boot =================== */
+$("#brand").addEventListener("click", () => go("home"));
+if (tts.ok) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", loadVoices); setTimeout(() => { tts.loaded = true; loadVoices(); }, 2500); }
+if (location.hash === "#selfcheck") selfCheck();
+render();
+</script>
+</body>
+</html>
